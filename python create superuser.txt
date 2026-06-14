@@ -1,0 +1,7 @@
+python create superuser 
+
+python manage.py createsuperuser
+
+username     sadiq
+email jssherule@gmamil.com
+password  mpisadmin

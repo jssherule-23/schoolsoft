@@ -1,0 +1,10 @@
+txtMemo=MPIS/2025/TR/FR6
+txtDate=
+txtSubject=Van Fee Due Reminder
+txtHello1=Dear Parents
+txtHello2=Assalamu Alaikkum
+txtBeforeData=As per our records, the following van fee remains pending for your ward:.
+txtAfterData=Despite previous reminders, the dues remain unpaid. Please note that if the payment is not received by 29/11/2025, the transport facility will be withheld from 01/12/2025 as per school policy. This notice will serve as official communication regarding the suspension of the service.
+txtClosingNote=We request your prompt attention to settle the pending dues and ensure uninterrupted cooperation.
+txtSender=HoA
+txtOrganisation=M P International School

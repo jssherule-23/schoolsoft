@@ -1,0 +1,37 @@
+“Please generate the Markdown or PDF version of the Django roadmap again.”
+
+
+python books
+
+    Best all-around choice: Python Crash Course (Indian Edition)
+    — covers hands-on projects and Django basics
+
+    Free/light intro: A Byte of Python
+
+    Deep dive: Core Python Programming or Fluent Python (for advanced)
+
+    “Ultimate Python Programming”
+    is recommended in Indian discussions for comprehensiveness
+    
+
+    Many also praise:
+    "Automate the Boring Stuff" and "Learn Python the Hard Way"
+
+
+
+ Beginner
+ 1. Learn Python
+ 2. Learn Python the hardway  (5e) - by Zed A. Shaw   -  checked Good  rs.720
+ 3. Python Crash Course, 3rd Edition: A Hands-On, Project-Based Introduction to Programming  rs.1599
+
+Advance 
+1. Fluent python  expensive  Rs.2675
+
+2. Python Tricks
+
+3. Effective Python by Brett Slatkin  (2e)  pearson   Rs 629
+
+
+finally get your hands dirty:
+
+    Hacker-earth - One of the best competitive programming sites to practice and solve problems. After you learn all basics try to solve beginner level problems there they will help you to understand and check your knowledge .

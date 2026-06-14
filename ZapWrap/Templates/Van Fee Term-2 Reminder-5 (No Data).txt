@@ -1,0 +1,10 @@
+txtMemo=MPIS/2025/TR/FR-T2-4
+txtDate=
+txtSubject=Van Fee Due Reminder
+txtHello1=Respected Parents
+txtHello2=Assalamu Alaikkum
+txtBeforeData=As per our records, the Second Term Van Fee (Oct-Dec 2025), which was due on 15th October 2025, has not yet been paid.
+txtAfterData=We kindly request you to make the payment at the earliest. Timely payment is essential to ensure the smooth running of school transportation, including meeting expenses like fuel, driver's salaries, and helper's wages.
+txtClosingNote=Your prompt attention to this matter will be highly appreciated. Please ignore this message if you have already paid.
+txtSender=Transport Co Ordinator
+txtOrganisation=M P International School

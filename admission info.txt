@@ -1,0 +1,21 @@
+admission info 
+basic info, 
+Additional Info: Birth details, Religion, student corner
+Parent details : parent info, Annual Income
+Local guardian details: Local guardian info, contact address
+Student History
+ 
+
+
+
+
+
+parent info - father name, father mobile, fathers occupation , mother name, mother mobile, mothers occupation 
+Birth Details : dob, place of birth 
+Name - first name,  last name
+address: House No & Name, Road name, Locality/Area, Land mark, City/Town, Post, District, State, Country, PIN code 
+Religion: religion, community, caste
+Local guardian info: name, relation, Guardian Mobile
+Student corner: portfolio no, uid no, cbse reg no 
+contact address : address
+Student History: Last studied, course studied, percent mark, TC Rcvd date, Student status, TC issued? ,TC Issued date , mark card issued? , mark card issued date

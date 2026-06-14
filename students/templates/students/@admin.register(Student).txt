@@ -1,0 +1,45 @@
+@admin.register(Student)
+class StudentAdmin(admin.ModelAdmin):
+    fieldsets = (
+        (_('Basic Details'), {
+            'classes': ('tab-basic',),
+            'fields': (
+                'pk_id', 'admission_number', 'first_name', 'last_name',
+                'student_class', 'division', 'date_of_birth'
+            )
+        }),
+        (_('Guardian Information'), {
+            'classes': ('tab-guardian',),
+            'fields': (
+                'father_name', 'mother_name',
+                'guardian',
+                'guardian_house', 'guardian_road', 'guardian_panchayat',
+                'guardian_village', 'guardian_ward', 'guardian_postoffice',
+                'father_adhar', 'mother_adhar'
+            )
+        }),
+        (_('Documents & Identification'), {
+            'classes': ('tab-documents',),
+            'fields': (
+                'adhaar_number', 'adhar_card_copy', 'birth_certificate',
+                'identification_mark_1', 'identification_mark_2',
+                'photo', 'tc'
+            )
+        }),
+        (_('Transport Details'), {
+            'classes': ('tab-transport',),
+            'fields': (
+                'route', 'pickup_drop_point', 'direction'
+            )
+        }),
+    )
+
+    readonly_fields = ('pk_id',)
+    list_display = ('admission_number', 'first_name', 'last_name', 'student_class', 'division', 'route', 'pickup_drop_point')
+    search_fields = ('admission_number', 'first_name', 'last_name')
+    list_filter = ('student_class', 'division', 'route')
+
+    class Media:
+        css = {
+            'all': ('admin/css/tabs.css',)
+        }

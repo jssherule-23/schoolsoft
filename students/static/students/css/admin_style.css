@@ -1,0 +1,32 @@
+.two-column .form-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.two-column .form-row > div {
+  flex: 1 1 45%;
+  min-width: 300px;
+  box-sizing: border-box;
+}
+
+/* 👇 FIX alignment for ForeignKey widget with buttons */
+.two-column .form-row select {
+  width: 100% !important;
+  box-sizing: border-box;
+}
+
+/* 👇 Fix input fields so they're also aligned */
+.two-column .form-row input,
+.two-column .form-row textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 👇 Optional: Fix the label width so that label/input feel balanced */
+.two-column .form-row label {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 4px;
+}

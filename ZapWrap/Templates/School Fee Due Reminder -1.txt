@@ -1,0 +1,10 @@
+txtMemo=MPIS/2025/SC/FR3
+txtDate=
+txtSubject=School Fee Due Reminder
+txtHello1=Dear Parents
+txtHello2=Assalamu Alaikkum
+txtBeforeData=As per our school records, the following school fee remains due for your ward:
+txtAfterData=You are kindly requested to clear the above dues at the earliest 
+txtClosingNote=We look forward to your earliest payment of the dues.
+txtSender=HoA
+txtOrganisation=M P International School

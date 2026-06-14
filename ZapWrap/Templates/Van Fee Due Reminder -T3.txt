@@ -1,0 +1,11 @@
+txtMemo=MPIS/2025-26/TR/FRT3/1
+txtDate=
+txtSubject=VAN FEE DUE NOTICE – TERM 3
+txtHello1=Dear Parents,
+txtHello2=Assalamu Alaikum wa Rahmatullah
+txtBeforeData=As per the accounts report dated 24-02-2026, the following van fee arrears are pending in respect of your child:
+txtAfterData=Due to the non-payment of van fees, the continuation of transport service has become difficult. The Management is therefore compelled to proceed with strict measures, including van fee card verification and other necessary administrative actions.*Students must carry the Van Fee Card every day*. *The card is mandatory for travelling in the school van.*
+txtClosingNote=Kindly treat this as urgent and arrange payment at the earliest to avoid interruption of service.
+We look forward to your prompt cooperation.
+txtSender=HoA
+txtOrganisation=M P International School

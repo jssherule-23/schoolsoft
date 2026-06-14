@@ -1,0 +1,21 @@
+/* Reduce padding and margin inside fieldsets */
+fieldset.module.aligned {
+    margin-bottom: 3px !important;
+    padding-top: 3px !important;
+    padding-bottom: 3px !important;
+}
+
+fieldset.module.aligned h2 {
+    margin-top: 4px !important;
+    margin-bottom: 2px !important;
+    font-size: 13px;
+}
+
+/* Field spacing inside inlines */
+.inline-related.stacked .form-row {
+    margin-bottom: 4px;  /* vertical space between fields */
+}
+
+.inline-related.stacked .form-row > div {
+    margin-right: 2px;  /* horizontal spacing between side-by-side fields */
+}

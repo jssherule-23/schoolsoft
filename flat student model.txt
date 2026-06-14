@@ -1,0 +1,129 @@
+
+'''
+class Student(models.Model):
+    # Tab 1 – Basic Info
+    pk_id = models.AutoField(primary_key=True)
+    admission_number = models.CharField(max_length=20, verbose_name="Admn.No",unique=True, blank=True, null=True)
+    first_name = models.CharField(max_length=50)
+    last_name = models.CharField(max_length=50, null=True, blank=True)
+    student_class = models.ForeignKey(
+        SchoolClass, on_delete=models.PROTECT, verbose_name="Class"
+    )
+    class_division = models.ForeignKey(
+        Division,
+        on_delete=models.PROTECT,
+        verbose_name="Division"
+    )
+    date_of_birth = models.DateField(null=True, blank=True)
+    date_of_admission = models.DateField(null=True, blank=True)
+    adhaar_number = models.CharField("Aadhaar No.", max_length=15, null=True, blank=True)
+    identification_mark_1 = models.CharField(max_length=50, null=True, blank=True)
+    identification_mark_2 = models.CharField(max_length=50, null=True, blank=True)
+    student_email = models.EmailField("Email ID", unique=True, null=True, blank=True)
+    student_mobile = models.CharField("Mobile No", max_length=15, unique=True, null=True, blank=True)
+
+    # Tab 3 – Address
+    guardian_house = models.CharField("House No & Name", max_length=30, null=True, blank=True)
+    guardian_road = models.CharField("Road Name", max_length=30, null=True, blank=True)
+    guardian_panchayat = models.CharField("Panchayat", max_length=20, null=True, blank=True)
+    guardian_village = models.CharField("Village", max_length=20, null=True, blank=True)
+    guardian_ward = models.CharField("Ward No", max_length=20, null=True, blank=True)
+    guardian_postoffice = models.CharField("Post Office", max_length=20, null=True, blank=True)
+    guardian_location = models.CharField("Location", max_length=20, null=True, blank=True)
+    guardian_district = models.CharField("District", max_length=20, null=True, blank=True)
+    guardian_pincode = models.CharField("PIN Code", max_length=10, null=True, blank=True)
+
+    # Tab 4 – Transport
+    pickup_drop_point = models.ForeignKey(
+        'transport.PickupDropPoint',
+        to_field='pk_id',
+        verbose_name="Pickup Drop Point",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+    route = models.ForeignKey(
+        'transport.Route',
+        to_field='route_id',
+        verbose_name="Route(Van) Number",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+    direction = models.CharField(max_length=15, choices=DIRECTION_CHOICES, null=True, blank=True)
+    pickuptime = models.TimeField(null=True, blank=True)
+    droptime = models.TimeField(null=True, blank=True)
+
+    # Tab 5 – Student History
+    last_studied = models.CharField(max_length=50, null=True, blank=True)
+    syllubus = models.CharField(max_length=30,choices= SYLLUBUS_CHOICE, null=True, blank=True)
+    tc_submitted = models.BooleanField("T.C Submitted?", default=True)
+    markcard_submitted = models.BooleanField("Mark Card Submitted?", default=True)
+    percentage_mark = models.CharField( max_length=10, null=True, blank=True)
+
+    is_active = models.BooleanField(default=True)
+
+    # Timestamps
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        adm_no = self.admission_number if self.admission_number else "NoAdmNo"
+        return f"{self.first_name} {self.last_name} ({adm_no})"
+
+    def save(self, *args, **kwargs):
+        if not self.admission_number:
+            prefix = "MP"
+            last_adm = Student.objects.filter(admission_number__startswith=prefix).order_by('-admission_number').first()
+            next_number = int(last_adm.admission_number.replace(prefix, '')) + 1 if last_adm else 1000
+            self.admission_number = f"{prefix}{next_number}"
+        super().save(*args, **kwargs)
+
+        
+
+
+class Parent(models.Model):
+    student = models.OneToOneField(Student, on_delete=models.CASCADE, related_name='parent')
+
+    # Father
+    father_name = models.CharField( "Father's Name", max_length=50,  null=True, blank=True)
+    father_adhar = models.CharField("Aadhar No", max_length=15,  null=True, blank=True)
+    father_email = models.EmailField(unique=True,  null=True, blank=True)
+    father_mobile = models.CharField("Mobile No", max_length=15,  unique=True, null=True, blank=True)
+    send_message_to_father = models.BooleanField("Message to Father?", default=False)
+
+    # Mother
+    mother_name = models.CharField("Mother's Name", max_length=50, null=True, blank=True)
+    mother_adhar = models.CharField("Aadhar No", max_length=15, null=True, blank=True)
+    mother_email = models.EmailField("EMail ID", unique=True,  null=True, blank=True)
+    mother_mobile = models.CharField("Mobile No", max_length=15,  unique=True, null=True, blank=True)
+    send_message_to_mother = models.BooleanField("Message to Mother?", default=True)
+
+    # Guardian
+    guardian = models.CharField(max_length=20,  null=True, blank=True, choices = GUARDIAN_CHOICE)
+    guardian_name = models.CharField("Guardian's Name", max_length=50, null=True, blank=True)
+    guardian_relation = models.CharField("Relationship", max_length=20, null=True, blank=True, choices = RELATIONSHIP_CHOICE)
+    guardian_adhar = models.CharField("Aadhar No", max_length=15,   null=True, blank=True)
+    guardian_email = models.EmailField( "EMail ID", unique=True, null=True, blank=True)
+    guardian_mobile = models.CharField("Mobile No", max_length=15, unique=True, null=True, blank=True)
+    send_message_to_guardian = models.BooleanField("Message to Guardian?", null=True, blank=True, default=None)
+
+    def __str__(self):
+        return f"Parents of {self.student.first_name} {self.student.last_name}"
+
+
+class TransferCertificate(models.Model):
+    student = models.OneToOneField(Student, on_delete=models.CASCADE, related_name='tc')
+    reasonfor_leave = models.CharField("Reason for Leaving", max_length=50, null=True, blank=True)
+
+    tc_issued = models.BooleanField("T.C Issued?", default=False)
+    tc_issued_date = models.DateField("Issued Date", null=True, blank=True)
+
+    marklist_issued = models.BooleanField("Mark List Issued?", default=False)
+    marklist_issued_date = models.DateField("Issued Date", null=True, blank=True)
+
+    def __str__(self):
+        return f"TC for {self.student.first_name} {self.student.last_name}"
+
+
+'''

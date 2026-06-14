@@ -1,0 +1,169 @@
+from django.contrib import admin
+from django import forms
+from django.utils.translation import gettext_lazy as _
+from academic.models import SchoolClass, Division
+from transport.models import PickupDropPoint
+from .models import Student, Parent, TransferCertificate 
+
+
+
+class ParentInline(admin.StackedInline):
+    model = Parent
+    extra = 1
+    max_num = 1
+    can_delete = False
+    show_change_link = False
+    verbose_name = "Parent / Guardian Info"
+    verbose_name_plural = "Parent / Guardian Info"
+
+class ParentInline(admin.StackedInline):
+    model = Parent
+    extra = 1
+    max_num = 1
+    can_delete = False
+    show_change_link = False
+    verbose_name = "Parent / Guardian Info"
+    verbose_name_plural = "Parent / Guardian Info"
+
+    fieldsets = (
+        (_("Father's Info"), {
+            'fields': (
+                ('father_name', 'father_adhar', 'father_mobile', 'father_email', 'send_message_to_father'),
+            )
+        }),
+        (_("Mother's Info"), {
+            'fields': (
+                ('mother_name', 'mother_adhar', 'mother_mobile', 'mother_email', 'send_message_to_mother'),
+            )
+        }),
+        (_("Guardian's Info"), {
+            'fields': (
+                ('guardian', 'guardian_name', 'guardian_relation', 'guardian_adhar', 'guardian_mobile', 'guardian_email', 'send_message_to_guardian'),
+           )
+        }),
+    )
+
+    class Media:
+        css = {
+            'all': ('students/css/parent_inline_spacing.css',)
+        }
+
+class TransferCertificateInline(admin.StackedInline):
+    model = TransferCertificate
+    extra = 1
+    max_num = 1
+    can_delete = False
+    show_change_link = False
+    verbose_name = "Student Leaving Info"  # ✅ renamed here
+    verbose_name_plural = "Student Leaving Info"
+    fieldsets = (
+        (_("Transfer Certificate"), {
+            'fields': (
+                'reasonfor_leave',
+                ('tc_issued', 'tc_issued_date'),
+                ('marklist_issued', 'marklist_issued_date'),
+            )
+        }),
+    )
+
+
+#added here  begin
+'''
+class StudentForm(forms.ModelForm):
+    class Meta:
+        model = Student
+        fields = '__all__'
+        widgets = {
+            'student_class': forms.Select(),  # ✅ plain select
+            'class_division': forms.Select(), # ✅ also set this to plain
+        }
+#end line
+'''
+
+class StudentForm(forms.ModelForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        print("✅ Custom StudentForm is in use")
+
+        # Assign plain widgets
+        self.fields['student_class'].widget = forms.Select()
+        self.fields['class_division'].widget = forms.Select()
+
+        # ✅ Ensure queryset is available
+        self.fields['student_class'].queryset = SchoolClass.objects.all()
+        self.fields['class_division'].queryset = Division.objects.none()
+
+    class Meta:
+        model = Student
+        fields = '__all__'
+
+    class Media:
+        js = (
+            'https://code.jquery.com/jquery-3.6.0.min.js',
+            'students/js/disable_select2.js',
+            'students/js/filter_division.js',
+        )
+
+
+@admin.register(Student)
+class StudentAdmin(admin.ModelAdmin):
+    form = StudentForm 
+    inlines = [ParentInline, TransferCertificateInline]
+
+    fieldsets = (
+        (_('Basic Info'), {
+            'fields': (
+                ('admission_number'),
+                ('first_name', 'last_name'),
+                ('student_class', 'class_division'),
+                ('date_of_birth', 'date_of_admission'),
+                ('adhaar_number', 'student_mobile'),
+                'student_email',
+            )
+        }),
+        (_('Address'), {
+            'fields': (
+                ('guardian_house', 'guardian_road'),
+                ('guardian_panchayat', 'guardian_village'),
+                ('guardian_ward', 'guardian_postoffice'),
+                ('guardian_location', 'guardian_district', 'guardian_pincode'),
+            )
+        }),
+        (_('Student History'), {
+            'fields': (
+                'last_studied', 'syllubus',
+                ('tc_submitted', 'markcard_submitted'),
+                'percentage_mark',
+            )
+        }),
+        (_('Transportation Details'), {
+            'fields': (
+                'pickup_drop_point', 'route', 'direction',
+                ('pickuptime', 'droptime')
+            )
+        }),
+    )
+
+    list_display = (
+        'admission_number', 'first_name', 'last_name', 'student_class', 'class_division', 'date_of_admission'
+    )
+    '''
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        if db_field.name == "pickup_drop_point":
+            kwargs["queryset"] = PickupDropPoint.objects.all()
+            return db_field.formfield(**kwargs)
+        return super().formfield_for_foreignkey(db_field, request, **kwargs)
+    '''
+    def formfield_for_foreignkey(self, db_field, request, **kwargs):
+        field = super().formfield_for_foreignkey(db_field, request, **kwargs)
+        if db_field.name in ["student_class", "division"]:
+            field.widget.attrs["data-widget"] = "select"  # disables Select2
+        return field
+
+    
+    class Media:
+        js = ('students/js/filter_division.js',)
+        css = {
+            'all': ('students/css/admin_style.css',)  # relative to static/
+        }
+        

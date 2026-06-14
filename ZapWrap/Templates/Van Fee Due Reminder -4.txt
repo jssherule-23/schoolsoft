@@ -1,0 +1,10 @@
+txtMemo=MPIS/2025/TR/FR3
+txtDate=
+txtSubject=Van Fee Due Reminder
+txtHello1=Dear Parents
+txtHello2=Assalamu Alaikkum
+txtBeforeData=As per our records, the following van fee remains pending for your ward:
+txtAfterData=This serves as the final notice for payment of the outstanding amount. Non-payment may lead to the temporary withdrawal of the transport facility as per school policy.
+txtClosingNote=We expect your prompt compliance to close the pending account.
+txtSender=HoA
+txtOrganisation=M P International School

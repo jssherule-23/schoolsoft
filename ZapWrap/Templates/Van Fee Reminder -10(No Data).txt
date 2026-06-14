@@ -1,0 +1,16 @@
+txtMemo=MPIS/2025-26/TR/FR10
+txtDate=
+txtSubject=Van Fee Due Reminder
+txtHello1=Respected Parents
+txtHello2=Assalamu Alaikkum
+txtBeforeData=This message serves as the official intimation that the 1st, 2nd and 3rd term van fees for your ward remain unpaid, despite previous reminders. As the academic year is nearing completion, you are hereby directed to clear all pending transport dues immediately.
+
+txtAfterData=Please note that failure to settle the outstanding amount will result in discontinuation of transport services, and the school will proceed with further action without any additional notice.
+
+txtClosingNote=Kindly treat this communication as final and binding.
+
+txtSender=HoA
+txtOrganisation=M P International School
+
+
+

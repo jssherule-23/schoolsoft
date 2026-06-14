@@ -1,0 +1,12 @@
+txtMemo=MPIS/2025/SC/FR4
+txtDate=
+txtSubject=School Fee Due Reminder
+txtHello1=Dear Parents
+txtHello2=Assalamu Alaikkum
+txtBeforeData=Our records show that the 1st & 2nd Term school fees remain unpaid.
+txtAfterData=The continued delay in payment is making it difficult to manage regular school operations, staff payments, and essential services. We sincerely request you to settle the dues immediately to ensure the school continues to function smoothly.
+txtClosingNote=Please ignore if already paid.
+txtSender=HoA
+txtOrganisation=M P International School
+
+

@@ -1,0 +1,10 @@
+txtMemo=MPIS/2025/TR/FR11
+txtDate=
+txtSubject=Official Notice – Suspension of Transport Facility
+txtHello1=Dear Parents
+txtHello2=Assalamu Alaikkum
+txtBeforeData=As per our records, the following van fee remains pending for your ward:.
+txtAfterData=Despite previous reminders, the dues remain unpaid. Please note that if the payment is not received by 28/02/2026, the transport facility will be withheld from 02/03/2025 as per school policy. This notice will serve as official communication regarding the suspension of the service.
+txtClosingNote=We request your prompt attention to settle the pending dues and ensure uninterrupted cooperation.
+txtSender=HoA
+txtOrganisation=M P International School

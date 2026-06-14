@@ -1,0 +1,84 @@
+organisation:
+
+course:      JKG, ....10, 11,12, BCom, Bsc, BA
+course group
+
+curriculum:  CBSE, ICS, IGCS
+course duration unit:  annual, semester, trimester, monthly
+
+subject Group:  Language, General Subjects, PET , HP
+Sub type:	lang1 lang2 lang3 lang4,GS1,GS2,GS3,GS4,HP1,HP2
+Subject scope : Compulsory , Electives 
+
+
+
+org id
+course id
+name
+short name
+duration
+unit
+exam id
+
+
+org id
+course id
+div id
+name
+short name
+duration
+unit
+exam id
+
+
+course id
+div id
+sub type
+Sub caption
+sub option
+sub scope
+
+head:
+pk
+student id
+course id
+div id
+
+tail:
+pk
+sub type
+sub option
+
+
+org id
+Application no.
+student name
+age
+address
+mobile no
+course applied
+date n time
+
+org id
+org name
+org type
+org calendar
+vision
+mission
+values uphold
+Address
+org chart id
+
+org type -school
+curriculum
+Board of exam
+Affiliation no
+school calendar
+org chart id
+
+
+
+course id
+seq no
+qualification
+cutoff percent

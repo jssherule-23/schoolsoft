@@ -1,0 +1,10 @@
+txtMemo=MPIS/2025/TR/FR2
+txtDate=
+txtSubject=Van Fee Due Reminder
+txtHello1=Dear Parents
+txtHello2=Assalamu Alaikkum
+txtBeforeData=As per our school records, the following school van fee remains due for your ward:
+txtAfterData=You are kindly requested to clear the above dues at the earliest to keep your ward’s transport facility uninterrupted.
+txtClosingNote=We look forward to your earliest payment of the dues.
+txtSender=Transport Co-Ordinator
+txtOrganisation=M P International School

@@ -1,0 +1,54 @@
+academic year
+admission no.
+id card no
+firstname
+last name
+gender
+dob 
+place of birth
+blood grp
+sibling
+fathers name
+moble
+mothers name
+mobile
+corr. address
+aadhar no
+portfolio no
+uid no
+cbse reg no
+mobile no
+landline no
+email
+nationality
+country
+state
+city
+pin code
+religion
+community
+caste
+mother tongue
+fathers occupation
+yearly income
+local guardian name
+loc gadn address
+cont no
+physically handicapped (if yes furnish details)
+details
+profile photo
+admission date
+course/class
+second language
+
+trsnport
+date
+route
+stop
+
+prev school
+name of school
+class  in which last studied
+Tc issued dae
+
+

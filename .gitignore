@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.env
+backup.sql
+*.sqlite3
+.DS_Store
+natural_earth_vector.zip
+natural_earth_vector/
+*.zip
+*.shp

@@ -1,0 +1,103 @@
+class Student(models.Model):
+    # Tab 1 – Basic Info
+    pk_id = models.AutoField(primary_key=True)
+    admission_number = models.CharField(max_length=20, unique=True, blank=True, null=True)
+    first_name = models.CharField(max_length=50)
+    last_name = models.CharField(max_length=50, null=True, blank=True)
+    student_class = models.CharField(max_length=30, null=True, blank=True)
+    class_division = models.CharField(max_length=30, null=True, blank=True)
+    date_of_birth = models.DateField(null=True, blank=True)
+    date_of_admission = models.DateField(null=True, blank=True)
+    adhaar_number = models.CharField("Student Aadhaar Number", max_length=15, null=True, blank=True)
+    identification_mark_1 = models.CharField(max_length=100, null=True, blank=True)
+    identification_mark_2 = models.CharField(max_length=100, null=True, blank=True)
+    student_email = models.EmailField(unique=True, null=True, blank=True)
+    student_mobile = models.CharField(Max_Length =15, unique=True, null=True, blank=True)
+
+ 
+    # Tab 2 – Guardian Details
+    father_name = models.CharField(max_length=50, null=True, blank=True)
+    father_adhar = models.CharField(max_length=15, null=True, blank=True)
+    father_email = models.EmailField(unique=True, null=True, blank=True)
+    father_mobile = models.CharField(Max_Length =15, unique=True, null=True, blank=True)
+    send_message = models.BooleanField(default=False)
+    mother_name = models.CharField(max_length=50, null=True, blank=True)
+    mother_adhar = models.CharField(max_length=15, null=True, blank=True)
+    mother_email = models.EmailField(unique=True, null=True, blank=True)
+    mother_mobile = models.CharField(Max_Length =15, unique=True, null=True, blank=True)
+    send_message = models.BooleanField(default=True)
+    guardian = models.CharField(max_length=20, null=True, blank=True)
+    guardian_name = models.CharField(max_length=50, null=True, blank=True)
+    guardian_relation = models.CharField(max_length=20, null=True, blank=True)
+    guardian_adhar = models.CharField(max_length=15, null=True, blank=True)
+    guardian_email = models.EmailField(unique=True, null=True, blank=True)
+    guardian_mobile = models.CharField(Max_Length =15, unique=True, null=True, blank=True)
+    send_message = models.BooleanField(null=True, blank=True, default=None)
+    
+  Tab 3 Address  
+    guardian_house = models.CharField("House No & Name", max_length=50, null=True, blank=True)
+    guardian_road = models.CharField("Road Name", max_length=50, null=True, blank=True)
+    guardian_panchayat = models.CharField("Panchayat", max_length=50, null=True, blank=True)
+    guardian_village = models.CharField("Village", max_length=50, null=True, blank=True)
+    guardian_ward = models.CharField("Ward No", max_length=20, null=True, blank=True)
+    guardian_postoffice = models.CharField("Post Office", max_length=50, null=True, blank=True)
+    guardian_location = models.CharField("Location", max_length=50, null=True, blank=True)
+    guardian_district = models.CharField("District", max_length=50, null=True, blank=True)
+    guardian_pincode = models.CharField("PIN Code", max_length=10, null=True, blank=True)
+ 
+ 
+ # Tab 4 – Transport
+    pickup_drop_point = models.ForeignKey(
+       'transport.PickupDropPoint',
+        to_field='pk_id',
+        verbose_name="Pickup Drop Point",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+
+    route = models.ForeignKey(
+        'transport.Route',
+        to_field='route_id',
+        verbose_name="Van Number",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True
+    )
+    direction = models.CharField(max_length=15, choices=DIRECTION_CHOICES, null=True, blank=True)
+    
+    pickuptime = models.TimeField()
+    droptime = models.TimeField()
+ 
+Tab 5  student history
+    last_studied =  models.CharField(max_length=50, null=True, blank=True)
+    Syllubus =  models.CharField(max_length=50, null=True, blank=True)
+    tc_submitted = models.BooleanField(default=True)
+    markcard_submitted = models.BooleanField(default=True)
+
+
+
+    
+ 
+    
+ is_active = models.BooleanField(default=True)
+    # Timestamps
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        adm_no = self.admission_number if self.admission_number else "NoAdmNo"
+        return f"{self.first_name} {self.last_name} ({adm_no})"
+
+    def save(self, *args, **kwargs):
+        if not self.admission_number:
+            prefix = "MP"
+            last_adm = Student.objects.filter(admission_number__startswith=prefix).order_by('-admission_number').first()
+            if last_adm:
+                last_number = int(last_adm.admission_number.replace(prefix, ''))
+                next_number = last_number + 1
+            else:
+                next_number = 1000
+            self.admission_number = f"{prefix}{next_number}"
+        super().save(*args, **kwargs)
+

@@ -1,0 +1,26 @@
+/* Hide paginator "Page X of Y" */
+.change-list .paginator .paginator-current {
+    display: none !important;
+}
+
+/* Hide only the text inside .search-result, preserve layout */
+.search-result {
+    color: transparent !important;
+}
+
+/* Optional: hide unwanted pseudo-elements */
+.search-result::before,
+.search-result::after {
+    content: none !important;
+}
+
+/* Override styles specifically for buttons */
+input:not([type="submit"]):not([type="button"]),
+select,
+textarea {
+  /* background-color: #f9f9f9 !important;
+    color: #000 !important;*/
+    border: 1px solid #bbb !important;
+    padding: 5px;
+    border-radius: 4px;
+}

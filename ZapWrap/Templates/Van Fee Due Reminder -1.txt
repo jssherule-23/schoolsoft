@@ -1,0 +1,10 @@
+txtMemo=MPIS/2025/TR/FR1
+txtDate=
+txtSubject=Van Fee Due Reminder
+txtHello1=Respected Parents
+txtHello2=Assalamu Alaikkum
+txtBeforeData=We wish to bring to your kind attention that, as per our records, the following school van fee is pending for your ward:
+txtAfterData=Kindly clear the pending dues at the earliest. If already paid, please ignore and share details for record updation.
+txtClosingNote=Thank you for your prompt attention to this matter.
+txtSender=Accounts Section
+txtOrganisation=M P International School

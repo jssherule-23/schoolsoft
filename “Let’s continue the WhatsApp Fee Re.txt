@@ -1,0 +1,27 @@
+“Let’s continue the WhatsApp Fee Reminder App”
+
+1.Header controls
+
+┌──────────────────────────────────────────────────────────────┐
+│ 📁 Excel File:  [ Browse... ]                                │
+│ 📌 Subject     :  [Van Fee Reminder – 1] ⏷                   │
+│ 📅 Date        :  [ 04/08/2025 ]                              │
+│ 📄 Memo No.    :  [ MPIS/TR 06/2025-26 ]                     │
+└──────────────────────────────────────────────────────────────┘
+
+
+2.Message Composition Area
+
+Dear Parents,
+
+This is to inform you that your ward(s) have outstanding van fees. Kindly make the payment at the earliest to avoid inconvenience.
+
+Student Details:
+{{STUDENT_ROWS}}
+
+Thank you for your cooperation.
+
+- M. P. International School
+
+
+

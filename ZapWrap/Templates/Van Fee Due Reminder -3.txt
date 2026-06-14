@@ -1,0 +1,10 @@
+txtMemo=MPIS/2025/TR/FR3
+txtDate=
+txtSubject=Van Fee Due Reminder
+txtHello1=Dear Parents
+txtHello2=Assalamu Alaikkum
+txtBeforeData=Despite several reminders, messages, and calls, the 1st Term Van Fee (June-September) and 2nd Term Van Fee (October-December) remain unpaid even after the due date.
+txtAfterData=The school is finding it increasingly difficult to continue operating the transport service under these circumstances. We sincerely request you to clear the outstanding fees immediately to avoid any disruption in your child's transport facility. Please ignore this message if the payment has already been made.
+txtClosingNote=Thank you for your prompt attention and cooperation.
+txtSender=Transport Co-Ordinator
+txtOrganisation=M P International School

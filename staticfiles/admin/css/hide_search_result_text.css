@@ -1,0 +1,3 @@
+.change-list .paginator .paginator-current {
+    display: none !important;
+}
